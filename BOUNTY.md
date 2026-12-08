@@ -81,4 +81,25 @@ framework. Dashboard source stays under 64 KB so the judge reads it whole.
 
 ## Verification log
 
-- (to fill as checks run)
+- Model sanity (8 Dec 2026 ~10:27 UTC): the first board draft ranked
+  wrapped/bridged products (WBTC, Coinbase Bridge, USDT0) at the top —
+  their tokens already trade. `isRankable` now applies the watchlist's
+  product exclusions (categories, wrapped/staked name words, exchange
+  prefixes) to the whole board. Final board: 198 rows, all 40 watchlist
+  slugs, top row Steakhouse Financial ($2.47B implied).
+- Play-test (`tools/shoot.mjs`, headless Chromium, 1440×1000): 198 rows
+  render; detail drawer opens/closes (Esc), recompute line matches
+  board.json; search, watchlist-only (40), category/chain filters, comps
+  view (60 rows) and model lab (3 sliders) all work; **0 page errors**.
+- Screenshots: 3 JPEGs at 1440×1000, 259/256/236 KiB (q96), visually
+  checked — board, Steakhouse Financial detail, Dexs-filtered board.
+- Program: two runs byte-identical (deterministic); dossier.json
+  1,069,759 bytes ≤ 1.5 MiB; dashboard source 43,339 bytes < 65,536, so
+  the judge reads it whole.
+- Kit check with transcripts (8 Dec 2026 10:29 UTC): **14 passed,
+  1 failed, 6 skipped, 5 checked at submission.** The one failure is
+  `thinking_priced` (0 usage rows — attached by the main agent in a later
+  turn, the soccer pattern; expect 15/0 after re-bundle).
+- GitHub: repo `lulutjati/token-launch-radar` created 8 Dec 2026
+  (after the opening), public, About set (description, homepage, topics
+  makefun/ai-agents/bounties/trading); commit `5acb90a` pushed to `main`.
